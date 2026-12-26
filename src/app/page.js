@@ -6,11 +6,22 @@ import ServicesSection from "@/components/ServicesSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import ProcessSection from "@/components/ProcessSection";
 import IndustriesSection from "@/components/IndustriesSection";
+import AreasServedSection from "@/components/AreasServedSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import FaqSection from "@/components/FaqSection";
 import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/common/FloatingContact";
+
+export const metadata = {
+  title:
+    "Digital Marketing Agency in Noida | Top SEO, Google Ads & Web Agency Nearby - Brandmingo",
+  description:
+    "Looking for a digital marketing agency in Noida or near me? Brandmingo (Sector 62 HQ) delivers SEO, Local SEO, Google Ads, Social Media & fast websites to generate real leads across all Noida sectors.",
+  alternates: {
+    canonical: "https://digitalmarketingnearby.com",
+  },
+};
 
 export default function Home() {
   return (
@@ -37,19 +48,22 @@ export default function Home() {
         {/* 7. Industries We Serve Section */}
         <IndustriesSection />
 
-        {/* 8. Client Reviews / Testimonials Section */}
+        {/* 8. Area-Wise Noida SEO Hub Section (Real Internal Links for Indexing) */}
+        <AreasServedSection />
+
+        {/* 9. Client Reviews / Testimonials Section */}
         <ReviewsSection />
 
-        {/* 9. Frequently Asked Questions (FAQ) Section */}
+        {/* 10. Frequently Asked Questions (FAQ) Section */}
         <FaqSection />
 
-        {/* 10. Lead Generation CTA & Free Consultation Section */}
+        {/* 11. Lead Generation CTA & Free Consultation Section */}
         <CtaSection />
 
-        {/* 11. High-Converting SEO Footer */}
+        {/* 12. High-Converting SEO Footer */}
         <Footer />
 
-        {/* 12. Floating Right-Side Quick Action Contact (Call + WhatsApp) */}
+        {/* 13. Floating Right-Side Quick Action Contact (Call + WhatsApp) */}
         <FloatingContact />
       </main>
     </ModalProvider>

@@ -2,7 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Container from "./common/Container";
+import { LOCATION_PAGES } from "@/data/seoData";
+import { INDUSTRY_PAGES } from "@/data/seoContent";
 import { useConsultationModal } from "@/context/ModalContext";
 import {
   Rocket,
@@ -66,12 +69,13 @@ export default function Footer() {
   ];
 
   const serviceLinks = [
-    { name: "SEO Services (Rank #1)", icon: FaArrowTrendUp, href: "#services" },
-    { name: "Google Ads & PPC Marketing", icon: FaBullseye, href: "#services" },
-    { name: "Social Media Marketing", icon: FaShareNodes, href: "#services" },
-    { name: "Website Development", icon: FaCode, href: "#services" },
-    { name: "UI/UX Creative Design", icon: FaPalette, href: "#services" },
-    { name: "Ecommerce Scaling", icon: FaCartShopping, href: "#services" },
+    { name: "SEO Services (Rank #1)", icon: FaArrowTrendUp, href: "/services/seo-services-noida" },
+    { name: "Local SEO & Google Maps", icon: MapPin, href: "/services/local-seo-gmb-noida" },
+    { name: "Google Ads & PPC Marketing", icon: FaBullseye, href: "/services/google-ads-ppc-noida" },
+    { name: "Social Media Marketing", icon: FaShareNodes, href: "/services/social-media-marketing-noida" },
+    { name: "Website Development", icon: FaCode, href: "/services/website-development-noida" },
+    { name: "UI/UX Creative Design", icon: FaPalette, href: "/services/ui-ux-graphic-design-noida" },
+    { name: "Ecommerce Scaling", icon: FaCartShopping, href: "/services/ecommerce-marketing-noida" },
   ];
 
   const microPillars = [
@@ -232,15 +236,9 @@ export default function Footer() {
               {serviceLinks.map((s, idx) => {
                 const IconComponent = s.icon;
                 return (
-                  <button
+                  <Link
                     key={idx}
-                    type="button"
-                    onClick={() =>
-                      openModal({
-                        service: s.name,
-                        source: `Footer Service: ${s.name}`,
-                      })
-                    }
+                    href={s.href}
                     className="w-full py-1.5 px-2.5 rounded-lg bg-white/15 hover:bg-white text-white hover:text-[#fc7511] border border-white/25 hover:border-white transition-all duration-200 flex items-center justify-between group shadow-2xs cursor-pointer text-left"
                   >
                     <div className="flex items-center gap-2 min-w-0">
@@ -252,7 +250,7 @@ export default function Footer() {
                       </span>
                     </div>
                     <ChevronRight className="size-3 text-white/70 group-hover:text-[#fc7511] group-hover:translate-x-0.5 transition-all shrink-0" />
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -404,11 +402,45 @@ export default function Footer() {
 
         </div>
 
-        {/* Local Areas Served & SEO Quick Tags for Google Indexing in Noida & Delhi NCR */}
-        <div className="pt-4 pb-3 border-b border-white/20 text-center">
-          <p className="text-[10.5px] sm:text-[11px] text-white/95 font-medium leading-relaxed max-w-4xl mx-auto">
-            <span className="font-bold text-white uppercase tracking-wider">Top Service Locations:</span>{" "}
-            Noida Sector 62 &bull; Sector 18 &bull; Sector 63 &bull; Sector 15 &bull; Sector 16 &bull; Noida Electronic City &bull; Noida Extension &bull; Greater Noida &bull; Pari Chowk &bull; Noida Expressway &bull; Indirapuram &bull; Ghaziabad &bull; Delhi NCR &bull; Across India.
+        {/* Local Areas Served & Real Internal Links for Google Indexing Across Noida */}
+        <div className="pt-4 pb-3 border-b border-white/20 text-center space-y-2">
+          <p className="text-[10.5px] sm:text-[11px] text-white/95 font-medium leading-relaxed max-w-5xl mx-auto">
+            <span className="font-bold text-white uppercase tracking-wider mr-1">
+              Top Service Locations:
+            </span>
+            {LOCATION_PAGES.map((loc, i) => (
+              <React.Fragment key={loc.slug}>
+                <Link
+                  href={`/locations/${loc.slug}`}
+                  className="hover:underline underline-offset-2 text-white/95 hover:text-white transition-colors"
+                >
+                  {loc.name}
+                </Link>
+                {i < LOCATION_PAGES.length - 1 ? " • " : ""}
+              </React.Fragment>
+            ))}
+          </p>
+          <p className="text-[10.5px] sm:text-[11px] text-white/90 font-medium leading-relaxed max-w-4xl mx-auto">
+            <span className="font-bold text-white uppercase tracking-wider mr-1">
+              Industries &amp; Resources:
+            </span>
+            {INDUSTRY_PAGES.map((ind) => (
+              <React.Fragment key={ind.slug}>
+                <Link
+                  href={`/industries/${ind.slug}`}
+                  className="hover:underline underline-offset-2 text-white/90 hover:text-white transition-colors"
+                >
+                  {ind.name}
+                </Link>
+                {" • "}
+              </React.Fragment>
+            ))}
+            <Link
+              href="/blog"
+              className="hover:underline underline-offset-2 text-white font-semibold"
+            >
+              Noida SEO Blog &amp; Guides
+            </Link>
           </p>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import Container from "./common/Container";
 import {
   LayoutGrid,
@@ -27,24 +28,28 @@ export default function ServicesSection() {
       desc: "Fast, modern and conversion-focused websites built to support business growth.",
       icon: Code2,
       query: "Website Development and Design",
+      href: "/services/website-development-noida",
     },
     {
       title: "SEO Optimization",
       desc: "Boost your search visibility with on-page SEO, technical SEO, local SEO and content strategies.",
       icon: Search,
       query: "SEO Optimization Services",
+      href: "/services/seo-services-noida",
     },
     {
       title: "Google Ads & PPC Marketing",
       desc: "Run high-intent campaigns that generate qualified leads, clicks and measurable ROI.",
       icon: BarChart3,
       query: "Google Ads and PPC Campaigns",
+      href: "/services/google-ads-ppc-noida",
     },
     {
       title: "Social Media Management",
       desc: "Build your brand presence with strategic content, audience engagement and social growth.",
       icon: Share2,
       query: "Social Media Management",
+      href: "/services/social-media-marketing-noida",
     },
   ];
 
@@ -55,18 +60,21 @@ export default function ServicesSection() {
       desc: "Improve user journeys, usability and interface design for better engagement and performance.",
       icon: PenTool,
       query: "UI/UX Design and Audits",
+      href: "/services/ui-ux-graphic-design-noida",
     },
     {
       title: "Ecommerce Management",
       desc: "Optimize online stores, product listings and marketplace performance to drive sales.",
       icon: ShoppingBag,
       query: "Ecommerce Management and Optimization",
+      href: "/services/ecommerce-marketing-noida",
     },
     {
       title: "Graphic Designing",
       desc: "Create impactful brand visuals, marketing creatives and design assets that convert.",
       icon: ImageIcon,
       query: "Graphic Designing and Brand Creatives",
+      href: "/services/ui-ux-graphic-design-noida",
     },
   ];
 
@@ -147,12 +155,16 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* Bottom Action: Learn More Arrow Link */}
-        <div className="relative z-10 pt-2 flex items-center">
-          <div className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#fc7511] group-hover:gap-2.5 transition-all duration-200">
-            <span>Get Free Consultation</span>
+        {/* Bottom Action: Link to dedicated SEO Service Page */}
+        <div className="relative z-10 pt-2 flex items-center justify-between gap-2">
+          <Link
+            href={service.href}
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#fc7511] hover:gap-2.5 transition-all duration-200"
+          >
+            <span>Explore Service</span>
             <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </div>
+          </Link>
         </div>
       </div>
     );
@@ -202,14 +214,13 @@ export default function ServicesSection() {
 
           {/* View All Services Button - Floating Right on Desktop */}
           <div className="mt-4 md:mt-0 md:absolute md:right-0 md:bottom-1 flex justify-center md:justify-end">
-            <button
-              type="button"
-              onClick={() => openModal({ source: "Services Section View All CTA" })}
+            <Link
+              href="/services"
               className="btn-primary px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 group whitespace-nowrap shadow-[0_4px_16px_rgba(252,117,17,0.32)] hover:shadow-[0_8px_24px_rgba(252,117,17,0.45)] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer"
             >
               <span>View All Services</span>
               <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-            </button>
+            </Link>
           </div>
         </div>
 

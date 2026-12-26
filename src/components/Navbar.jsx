@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import Container from "./common/Container";
@@ -10,6 +11,8 @@ import { useConsultationModal } from "@/context/ModalContext";
 
 export default function Navbar() {
   const { openModal } = useConsultationModal();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -18,12 +21,12 @@ export default function Navbar() {
     "https://wa.me/919990613140?text=Hi%20Brandmingo%2C%20I%20would%20like%20to%20get%20a%20free%20consultation%20for%20Digital%20Marketing%20services.";
 
   const navLinks = [
-    { name: "Home", href: "#home", id: "home" },
-    { name: "Services", href: "#services", id: "services" },
-    { name: "Why Choose Us", href: "#why-choose-us", id: "why-choose-us" },
-    { name: "Our Process", href: "#process", id: "process" },
-    { name: "Industries", href: "#industries", id: "industries" },
-    { name: "Contact", href: "#contact", id: "contact" },
+    { name: "Home", href: "/", id: "home", route: true },
+    { name: "Services", href: "/services", id: "services", route: true },
+    { name: "Locations", href: "/locations", id: "locations", route: true },
+    { name: "Blog", href: "/blog", id: "blog", route: true },
+    { name: "Why Choose Us", href: isHome ? "#why-choose-us" : "/#why-choose-us", id: "why-choose-us", route: !isHome },
+    { name: "Contact", href: isHome ? "#contact" : "/#contact", id: "contact", route: !isHome },
   ];
 
   // Dynamic Scrollspy: track active section on scroll
@@ -108,9 +111,8 @@ export default function Navbar() {
           }`}
         >
           {/* Brandmingo Logo */}
-          <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, "home")}
+          <Link
+            href="/"
             className="flex items-center flex-shrink-0 group py-0.5 cursor-pointer"
           >
             <div className="relative h-8 sm:h-9.5 lg:h-10 w-32 sm:w-40 lg:w-44 transition-transform duration-200 group-hover:scale-[1.02]">
@@ -123,13 +125,27 @@ export default function Navbar() {
                 className="object-contain object-left"
               />
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation Links (All 6 Sections with Dynamic Scrollspy Active Dot) */}
           <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7">
             {navLinks.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
+              const isActive = item.route
+                ? (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href))
+                : activeSection === item.id;
+              return item.route ? (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`relative font-semibold text-[13.5px] xl:text-[14.5px] tracking-normal py-1 whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? "text-[#fc7511] after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-[2.5px] after:bg-[#fc7511] after:rounded-full"
+                      : "text-slate-700 hover:text-[#fc7511] font-medium"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ) : (
                 <a
                   key={item.id}
                   href={item.href}
@@ -193,8 +209,26 @@ export default function Navbar() {
           <div className="lg:hidden mt-2.5 bg-white rounded-3xl border border-slate-100 shadow-2xl p-5 animate-in fade-in slide-in-from-top-3 duration-200">
             <div className="flex flex-col space-y-2">
               {navLinks.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
+                const isActive = item.route
+                  ? (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href))
+                  : activeSection === item.id;
+                return item.route ? (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`text-[14.5px] font-medium py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between cursor-pointer ${
+                      isActive
+                        ? "bg-[#fff6ee] text-[#fc7511] font-semibold"
+                        : "text-slate-700 hover:bg-slate-50 hover:text-[#fc7511]"
+                    }`}
+                  >
+                    <span>{item.name}</span>
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-[#fc7511]" />
+                    )}
+                  </Link>
+                ) : (
                   <a
                     key={item.id}
                     href={item.href}

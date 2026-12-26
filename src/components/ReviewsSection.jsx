@@ -213,8 +213,8 @@ export default function ReviewsSection() {
     "priceRange": "$$",
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "54",
+      "ratingValue": "5.0",
+      "reviewCount": "36",
       "bestRating": "5",
       "worstRating": "1",
     },
@@ -307,10 +307,10 @@ export default function ReviewsSection() {
                 Our Clients Love Working With Brandmingo
               </h3>
 
-              {/* Big Score: 4.9/5 */}
+              {/* Big Score: 5.0/5 */}
               <div className="flex items-baseline gap-1.5 mb-1">
                 <span className="text-3xl sm:text-[38px] font-extrabold text-[#fc7511] tracking-tight leading-none">
-                  4.9
+                  5.0
                 </span>
                 <span className="text-xl font-bold text-slate-400">/5</span>
               </div>
@@ -323,7 +323,7 @@ export default function ReviewsSection() {
               </div>
 
               <p className="text-[11px] sm:text-xs text-slate-500 font-medium mb-4">
-                Based on 50+ Google Reviews
+                Based on 36 Google Reviews
               </p>
 
               {/* View All Google Reviews CTA Button */}
