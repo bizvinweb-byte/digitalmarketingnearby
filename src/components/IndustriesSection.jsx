@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   TrendingUp,
   BarChart3,
@@ -16,17 +17,16 @@ import {
   FaLayerGroup,
   FaLocationDot,
 } from "react-icons/fa6";
-import { useConsultationModal } from "@/context/ModalContext";
 
 export default function IndustriesSection() {
-  const { openModal } = useConsultationModal();
   const whatsappUrl =
     "https://wa.me/919990613140?text=Hi%20Brandmingo%2C%20I%20would%20like%20to%20get%20a%20free%20consultation%20and%20grow%20my%20business%20in%20my%20industry.";
 
-  // 7 Core Industries using user-provided images from /Industriesimage/
+  // 7 Core Industries using user-provided images from /Industriesimage/ with real SEO links
   const industries = [
     {
       title: "Real Estate",
+      href: "/industries/real-estate",
       desc: "Lead generation, paid campaigns and branding for property developers and consultants.",
       image: "/Industriesimage/Real%20Estate.png",
       icon: FaHouse,
@@ -34,6 +34,7 @@ export default function IndustriesSection() {
     },
     {
       title: "Ecommerce",
+      href: "/industries/ecommerce-d2c",
       desc: "End-to-end digital growth for D2C brands, marketplaces and online stores.",
       image: "/Industriesimage/Ecommerce.png",
       icon: FaBagShopping,
@@ -41,6 +42,7 @@ export default function IndustriesSection() {
     },
     {
       title: "Healthcare",
+      href: "/industries/healthcare-clinics",
       desc: "Increase patient enquiries and brand visibility for hospitals, clinics and healthcare providers.",
       image: "/Industriesimage/Healthcare.png",
       icon: FaSuitcaseMedical,
@@ -48,6 +50,7 @@ export default function IndustriesSection() {
     },
     {
       title: "Education",
+      href: "/industries/education-coaching",
       desc: "Admissions growth and brand awareness for schools, colleges and online learning platforms.",
       image: "/Industriesimage/Education.png",
       icon: FaGraduationCap,
@@ -55,6 +58,7 @@ export default function IndustriesSection() {
     },
     {
       title: "Startups",
+      href: "/industries/startups",
       desc: "Go-to-market strategies and performance marketing for early-stage and growing startups.",
       image: "/Industriesimage/Startups.png",
       icon: FaRocket,
@@ -62,6 +66,7 @@ export default function IndustriesSection() {
     },
     {
       title: "IT & SaaS",
+      href: "/industries/it-saas",
       desc: "Demand generation and digital campaigns for tech companies and SaaS products.",
       image: "/Industriesimage/IT%20%26%20SaaS.png",
       icon: FaLayerGroup,
@@ -69,6 +74,7 @@ export default function IndustriesSection() {
     },
     {
       title: "Local Businesses",
+      href: "/industries/local-businesses",
       desc: "More visibility, calls and footfall for service-based businesses in Noida and across India.",
       image: "/Industriesimage/Local%20Businesses.png",
       icon: FaLocationDot,
@@ -83,11 +89,6 @@ export default function IndustriesSection() {
     "/clients/client-3.png",
     "/clients/client-4.png",
   ];
-
-  const getIndustryLink = (query) =>
-    `https://wa.me/919990613140?text=Hi%20Brandmingo%2C%20I%20am%20interested%20in%20Digital%20Marketing%20solutions%20for%20${encodeURIComponent(
-      query
-    )}.`;
 
   return (
     <section
@@ -160,22 +161,10 @@ export default function IndustriesSection() {
             const IconComp = item.icon;
             const isSeventhCard = idx === 6; // 7th Card: Local Businesses
             return (
-              <div
+              <Link
                 key={idx}
-                onClick={() =>
-                  openModal({
-                    source: `Industry Card: ${item.title}`,
-                  })
-                }
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    openModal({
-                      source: `Industry Card: ${item.title}`,
-                    });
-                  }
-                }}
+                href={item.href}
+                aria-label={`${item.title} Digital Marketing Services`}
                 className={`group bg-white rounded-2xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_14px_30px_rgba(0,0,0,0.14)] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 cursor-pointer text-slate-900 border border-white/80 select-none ${
                   isSeventhCard
                     ? "col-span-2 sm:col-span-1 lg:col-span-1"
@@ -218,13 +207,16 @@ export default function IndustriesSection() {
                   </div>
 
                   {/* Circular Orange Arrow Action */}
-                  <div className="pt-1.5 border-t border-slate-100/90 flex items-center">
+                  <div className="pt-1.5 border-t border-slate-100/90 flex items-center justify-between">
+                    <span className="text-[10px] font-semibold text-[#fc7511]">
+                      Explore
+                    </span>
                     <div className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full bg-[#fff4eb] text-[#fc7511] group-hover:bg-[#fc7511] group-hover:text-white flex items-center justify-center transition-all duration-200 shadow-2xs group-hover:translate-x-0.5">
                       <ArrowRight className="size-2.5 stroke-[2.5]" />
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

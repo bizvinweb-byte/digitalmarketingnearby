@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "./common/Container";
-import { LOCATION_PAGES } from "@/data/seoData";
+import { getLocationsByRegion } from "@/data/seoData";
 import { INDUSTRY_PAGES } from "@/data/seoContent";
 import { useConsultationModal } from "@/context/ModalContext";
 import {
@@ -85,46 +85,13 @@ export default function Footer() {
     { icon: FaAward, label: "Stronger", sub: "Brand" },
   ];
 
-  // Schema.org Structured Data for LocalBusiness & Organization
-  const footerSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Brandmingo Media Private Limited",
-    url: "https://digitalmarketingnearby.com",
-    logo: "https://digitalmarketingnearby.com/brandmingologo.png",
-    image: "https://digitalmarketingnearby.com/brandmingologo.png",
-    telephone: "+919990613140",
-    email: "hello@brandmingo.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "8th Floor, ITHUM Tower, B-806, Block A, Industrial Area",
-      addressLocality: "Sector 62, Noida",
-      addressRegion: "Uttar Pradesh",
-      postalCode: "201309",
-      addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "28.627981",
-      longitude: "77.373406",
-    },
-    sameAs: [
-      "https://www.linkedin.com/company/brandmingo",
-      "https://www.instagram.com/brandmingo",
-      "https://www.facebook.com/brandmingo",
-      "https://x.com/brandmingo",
-      "https://brandmingo.com",
-    ],
-  };
+  const noidaLocations = getLocationsByRegion("noida");
+  const ncrLocations = getLocationsByRegion("ncr");
+  const panIndiaLocations = getLocationsByRegion("pan-india");
+  const stateLocations = getLocationsByRegion("state");
 
   return (
     <footer className="relative w-full bg-[#fc7511] text-white overflow-hidden pt-8 sm:pt-10 pb-6">
-      {/* Schema.org Organization SEO Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(footerSchema) }}
-      />
-
       {/* Subtle Ambient Radial Highlights */}
       <div className="absolute top-0 right-0 w-[450px] h-[350px] bg-white/10 rounded-full blur-3xl pointer-events-none -z-0" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-black/10 rounded-full blur-2xl pointer-events-none -z-0" />
@@ -402,13 +369,13 @@ export default function Footer() {
 
         </div>
 
-        {/* Local Areas Served & Real Internal Links for Google Indexing Across Noida */}
-        <div className="pt-4 pb-3 border-b border-white/20 text-center space-y-2">
-          <p className="text-[10.5px] sm:text-[11px] text-white/95 font-medium leading-relaxed max-w-5xl mx-auto">
-            <span className="font-bold text-white uppercase tracking-wider mr-1">
-              Top Service Locations:
+        {/* Local Areas Served & Real Internal Links for Google Indexing Across Noida, NCR & Pan-India */}
+        <div className="pt-4 pb-3 border-b border-white/20 text-center space-y-2.5">
+          <p className="text-[10.5px] sm:text-[11px] text-white/95 font-medium leading-relaxed max-w-6xl mx-auto">
+            <span className="font-bold text-white uppercase tracking-wider mr-1.5">
+              Noida Sectors:
             </span>
-            {LOCATION_PAGES.map((loc, i) => (
+            {noidaLocations.map((loc, i) => (
               <React.Fragment key={loc.slug}>
                 <Link
                   href={`/locations/${loc.slug}`}
@@ -416,13 +383,45 @@ export default function Footer() {
                 >
                   {loc.name}
                 </Link>
-                {i < LOCATION_PAGES.length - 1 ? " • " : ""}
+                {i < noidaLocations.length - 1 ? " • " : ""}
               </React.Fragment>
             ))}
           </p>
-          <p className="text-[10.5px] sm:text-[11px] text-white/90 font-medium leading-relaxed max-w-4xl mx-auto">
-            <span className="font-bold text-white uppercase tracking-wider mr-1">
-              Industries &amp; Resources:
+          <p className="text-[10.5px] sm:text-[11px] text-white/95 font-medium leading-relaxed max-w-6xl mx-auto">
+            <span className="font-bold text-white uppercase tracking-wider mr-1.5">
+              Delhi NCR &amp; Pan-India:
+            </span>
+            {[...ncrLocations, ...panIndiaLocations].map((loc, i, arr) => (
+              <React.Fragment key={loc.slug}>
+                <Link
+                  href={`/locations/${loc.slug}`}
+                  className="hover:underline underline-offset-2 text-white/95 hover:text-white transition-colors"
+                >
+                  {loc.name}
+                </Link>
+                {i < arr.length - 1 ? " • " : ""}
+              </React.Fragment>
+            ))}
+          </p>
+          <p className="text-[10.5px] sm:text-[11px] text-white/95 font-medium leading-relaxed max-w-6xl mx-auto">
+            <span className="font-bold text-white uppercase tracking-wider mr-1.5">
+              All Indian States:
+            </span>
+            {stateLocations.map((loc, i) => (
+              <React.Fragment key={loc.slug}>
+                <Link
+                  href={`/locations/${loc.slug}`}
+                  className="hover:underline underline-offset-2 text-white/90 hover:text-white transition-colors"
+                >
+                  {loc.name}
+                </Link>
+                {i < stateLocations.length - 1 ? " • " : ""}
+              </React.Fragment>
+            ))}
+          </p>
+          <p className="text-[10.5px] sm:text-[11px] text-white/90 font-medium leading-relaxed max-w-5xl mx-auto">
+            <span className="font-bold text-white uppercase tracking-wider mr-1.5">
+              Industries &amp; Company:
             </span>
             {INDUSTRY_PAGES.map((ind) => (
               <React.Fragment key={ind.slug}>
@@ -436,10 +435,38 @@ export default function Footer() {
               </React.Fragment>
             ))}
             <Link
+              href="/lead-generation"
+              className="hover:underline underline-offset-2 text-white font-semibold"
+            >
+              Lead Generation Cities
+            </Link>
+            {" • "}
+            <Link
+              href="/industries"
+              className="hover:underline underline-offset-2 text-white font-semibold"
+            >
+              All Industries
+            </Link>
+            {" • "}
+            <Link
               href="/blog"
               className="hover:underline underline-offset-2 text-white font-semibold"
             >
-              Noida SEO Blog &amp; Guides
+              SEO Blog
+            </Link>
+            {" • "}
+            <Link
+              href="/about"
+              className="hover:underline underline-offset-2 text-white font-semibold"
+            >
+              About
+            </Link>
+            {" • "}
+            <Link
+              href="/contact"
+              className="hover:underline underline-offset-2 text-white font-semibold"
+            >
+              Contact
             </Link>
           </p>
         </div>

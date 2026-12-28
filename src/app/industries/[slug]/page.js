@@ -22,6 +22,7 @@ import {
   SITE_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
+  OG_IMAGE_URL,
   getWhatsappUrl,
 } from "@/data/seoData";
 
@@ -43,12 +44,16 @@ export async function generateMetadata({ params }) {
       title: ind.metaTitle,
       description: ind.metaDescription,
       url,
+      siteName: "Digital Marketing Nearby",
+      locale: "en_IN",
       type: "website",
+      images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: ind.metaTitle }],
     },
     twitter: {
       card: "summary_large_image",
       title: ind.metaTitle,
       description: ind.metaDescription,
+      images: [OG_IMAGE_URL],
     },
   };
 }
@@ -73,6 +78,12 @@ export default async function IndustryDetailPage({ params }) {
           {
             "@type": "ListItem",
             position: 2,
+            name: "Industries",
+            item: `${SITE_URL}/industries`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: ind.name,
             item: url,
           },
@@ -84,12 +95,9 @@ export default async function IndustryDetailPage({ params }) {
         description: ind.metaDescription,
         url,
         provider: {
-          "@type": "LocalBusiness",
-          name: "Brandmingo Media Private Limited",
-          telephone: PHONE_TEL,
-          url: SITE_URL,
+          "@id": `${SITE_URL}/#localbusiness`,
         },
-        areaServed: "Noida, Greater Noida, Delhi NCR",
+        areaServed: "Noida, Delhi NCR, India",
       },
       {
         "@type": "FAQPage",
@@ -122,6 +130,13 @@ export default async function IndustryDetailPage({ params }) {
             >
               <Link href="/" className="hover:text-[#fc7511] transition-colors">
                 Home
+              </Link>
+              <ChevronRight className="size-3.5" />
+              <Link
+                href="/industries"
+                className="hover:text-[#fc7511] transition-colors"
+              >
+                Industries
               </Link>
               <ChevronRight className="size-3.5" />
               <span className="font-semibold text-slate-800">{ind.name}</span>

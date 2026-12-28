@@ -52,7 +52,7 @@ export function ModalProvider({ children }) {
 
       {/* Global Consultation Popup Modal */}
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 pt-8 pb-6 sm:p-6 overflow-y-auto">
           {/* Backdrop Blur Overlay */}
           <div
             className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm transition-opacity duration-300 cursor-pointer"
@@ -67,7 +67,7 @@ export function ModalProvider({ children }) {
               type="button"
               onClick={closeModal}
               aria-label="Close consultation modal"
-              className="absolute -top-3 -right-2 sm:-top-3.5 sm:-right-3.5 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-900 text-white hover:bg-[#fc7511] flex items-center justify-center transition-all duration-200 shadow-xl hover:scale-110 active:scale-95 cursor-pointer border-2 border-white"
+              className="absolute top-3 right-3 sm:-top-3.5 sm:-right-3.5 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-900 text-white hover:bg-[#fc7511] flex items-center justify-center transition-all duration-200 shadow-xl hover:scale-110 active:scale-95 cursor-pointer border-2 border-white"
             >
               <X className="size-4 stroke-[2.5]" />
             </button>

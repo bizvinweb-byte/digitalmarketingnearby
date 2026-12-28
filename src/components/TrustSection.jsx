@@ -96,7 +96,7 @@ export default function TrustSection() {
               <div className="flex flex-col text-left">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xl sm:text-2xl lg:text-[24px] font-extrabold text-slate-900 leading-none">
-                    4.9/5
+                    5.0/5
                   </span>
                 </div>
 
@@ -111,7 +111,7 @@ export default function TrustSection() {
                 </div>
 
                 <span className="text-xs sm:text-[12px] text-slate-500 font-medium leading-none">
-                  Google Reviews
+                  36 Google Reviews
                 </span>
               </div>
             </div>

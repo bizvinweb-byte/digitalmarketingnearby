@@ -15,7 +15,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { BLOG_POSTS, getBlogBySlug } from "@/data/seoContent";
-import { LOCATION_PAGES, SERVICE_PAGES, SITE_URL } from "@/data/seoData";
+import { LOCATION_PAGES, SERVICE_PAGES, SITE_URL, OG_IMAGE_URL } from "@/data/seoData";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -36,13 +36,17 @@ export async function generateMetadata({ params }) {
       title: post.metaTitle,
       description: post.metaDescription,
       url,
+      siteName: "Digital Marketing Nearby",
+      locale: "en_IN",
       type: "article",
       publishedTime: post.publishedAt,
+      images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.metaTitle,
       description: post.metaDescription,
+      images: [OG_IMAGE_URL],
     },
   };
 }

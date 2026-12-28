@@ -5,21 +5,30 @@ import Footer from "@/components/Footer";
 import FloatingContact from "@/components/common/FloatingContact";
 import Container from "@/components/common/Container";
 import { ArrowRight, ChevronRight, LayoutGrid } from "lucide-react";
-import { SERVICE_PAGES, LOCATION_PAGES, SITE_URL } from "@/data/seoData";
+import { SERVICE_PAGES, LOCATION_PAGES, SITE_URL, OG_IMAGE_URL } from "@/data/seoData";
 
 export const metadata = {
-  title: "Digital Marketing Services in Noida | SEO, Google Ads & Web Development",
+  title: "Digital Marketing Services in Noida & India | SEO, Google Ads & Web Dev",
   description:
-    "Explore full-service digital marketing in Noida by Brandmingo: SEO, Local SEO & Google Business Profile, Google Ads & PPC, Social Media Marketing, Website Development & Ecommerce.",
+    "Explore full-service digital marketing by Brandmingo: SEO, Local SEO & Google Business Profile, Google Ads & PPC, Social Media Marketing, Website Development & Ecommerce across Noida, Delhi NCR & Pan-India.",
   alternates: {
     canonical: `${SITE_URL}/services`,
   },
   openGraph: {
-    title: "Digital Marketing Services in Noida | Brandmingo",
+    title: "Digital Marketing Services in Noida & India | Brandmingo",
     description:
-      "Result-driven SEO, Local SEO, PPC, Social Media & Web Development services in Noida.",
+      "Result-driven SEO, Local SEO, PPC, Social Media & Web Development services across Noida, Delhi NCR & Pan-India.",
     url: `${SITE_URL}/services`,
+    siteName: "Digital Marketing Nearby",
+    locale: "en_IN",
     type: "website",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "Brandmingo Digital Marketing Services" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Marketing Services | Brandmingo",
+    description: "SEO, Google Ads, Local SEO, Social Media & Website Development in Noida & India.",
+    images: [OG_IMAGE_URL],
   },
 };
 

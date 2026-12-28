@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export async function POST(request) {
   try {
     const data = await request.json();
-    const { name, phone, businessName, service, requirements, source } = data;
+    const { name, phone, businessName, service, requirements, source, pageUrl } = data;
 
     // Strict Server-Side Validation
     if (!name || name.trim().length < 2) {
@@ -45,7 +45,10 @@ export async function POST(request) {
     const leadPayload = {
       type: "DIGITAL_MARKETING",
       site: "digitalmarketingnearby",
-      pageUrl: "https://digitalmarketingnearby.com",
+      pageUrl:
+        typeof pageUrl === "string" && pageUrl.startsWith("https://")
+          ? pageUrl
+          : "https://digitalmarketingnearby.com",
       name: name.trim(),
       phone: cleanPhone,
       businessName: businessName.trim(),

@@ -53,7 +53,7 @@ export default function HeroSection() {
             {/* Location / SEO Badge */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#fff4eb] border border-[#fc7511]/25 text-[#fc7511] text-[10px] sm:text-xs font-bold tracking-wider uppercase mb-3 sm:mb-4 shadow-sm">
               <MapPin className="size-3 sm:size-3.5 text-[#fc7511] shrink-0" />
-              <span>DIGITAL MARKETING AGENCY IN NOIDA</span>
+              <span>NOIDA SECTOR 62 HQ &bull; DELHI NCR &bull; PAN-INDIA</span>
             </div>
 
             {/* Main H1 - Crisp, high-impact SEO heading */}
@@ -66,10 +66,18 @@ export default function HeroSection() {
 
             {/* Subtext description */}
             <p className="text-[13px] sm:text-base text-slate-600 max-w-xl font-normal leading-relaxed mb-5 sm:mb-7">
-              We help businesses in Noida and across India grow with result-driven
-              digital marketing services — including SEO, Google Ads, social
-              media management, and website development. More traffic, more
-              leads, and more sales for your business.
+              Searching for a top digital marketing agency near me?{" "}
+              <a
+                href="https://brandmingo.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-slate-800 hover:text-[#fc7511] underline decoration-[#fc7511]/40 underline-offset-2"
+              >
+                Brandmingo Media
+              </a>{" "}
+              (Sector 62, Noida HQ) delivers SEO, Google Ads, Local Map Pack
+              ranking, social media &amp; high-converting websites across Noida,
+              Delhi NCR, and Pan-India.
             </p>
 
             {/* CTA Buttons Row - Responsive & Balanced on Mobile */}

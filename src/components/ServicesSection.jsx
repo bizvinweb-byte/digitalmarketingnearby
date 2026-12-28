@@ -18,8 +18,6 @@ import { useConsultationModal } from "@/context/ModalContext";
 
 export default function ServicesSection() {
   const { openModal } = useConsultationModal();
-  const whatsappUrl =
-    "https://wa.me/919990613140?text=Hi%20Brandmingo%2C%20I%20would%20like%20to%20know%20more%20about%20your%20Digital%20Marketing%20services.";
 
   // Row 1: 4 Core Services (Website Development as first card)
   const topServices = [
@@ -78,10 +76,7 @@ export default function ServicesSection() {
     },
   ];
 
-  const getServiceLink = (serviceName) =>
-    `https://wa.me/919990613140?text=Hi%20Brandmingo%2C%20I%20am%20interested%20in%20${encodeURIComponent(
-      serviceName
-    )}%20for%20my%20business.`;
+  // Row 2: 3 Specialized Creative & Commerce Services
 
   // Schema.org Structured Data for Services (Google Search Rich Results)
   const servicesSchema = {
@@ -144,9 +139,15 @@ export default function ServicesSection() {
             <IconComp className="size-5 sm:size-5.5 stroke-[2.2]" />
           </div>
 
-          {/* Service Title */}
+          {/* Service Title (crawlable Link for strong internal SEO) */}
           <h3 className="text-[17px] sm:text-[18px] font-bold text-slate-900 group-hover:text-[#fc7511] transition-colors duration-200 leading-snug mb-2.5">
-            {service.title}
+            <Link
+              href={service.href}
+              onClick={(e) => e.stopPropagation()}
+              className="hover:text-[#fc7511] transition-colors"
+            >
+              {service.title}
+            </Link>
           </h3>
 
           {/* Service Description */}

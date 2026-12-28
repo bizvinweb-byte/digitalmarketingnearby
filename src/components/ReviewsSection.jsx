@@ -202,49 +202,15 @@ export default function ReviewsSection() {
   // Active dot index based on modulo N
   const activeDot = currentIndex % N;
 
-  // Schema.org Review & AggregateRating for Rich Google Snippets
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Brandmingo Media Private Limited",
-    "url": "https://digitalmarketingnearby.com",
-    "image": "https://digitalmarketingnearby.com/brandmingologo.png",
-    "telephone": "+919990613140",
-    "priceRange": "$$",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "36",
-      "bestRating": "5",
-      "worstRating": "1",
-    },
-    "review": reviews.map((r) => ({
-      "@type": "Review",
-      "author": {
-        "@type": "Person",
-        "name": r.name,
-      },
-      "datePublished": "2024-05-15",
-      "reviewBody": r.review,
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": r.rating.toString(),
-        "bestRating": "5",
-      },
-    })),
-  };
+  // Authentic Google Reviews from Brandmingo's Google Profile
+  // Note: LocalBusiness AggregateRating is emitted once globally in layout.js (#localbusiness)
+  // to avoid duplicate/conflicting LocalBusiness schemas across pages.
 
   return (
     <section
       id="reviews"
       className="relative w-full py-8 sm:py-10 lg:py-12 overflow-hidden bg-white"
     >
-      {/* Schema.org Review Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
-      />
-
       {/* Background Soft Glow Accents */}
       <div className="absolute top-1/4 right-8 w-[400px] h-[300px] bg-[#fff5eb] rounded-full blur-3xl -z-10 pointer-events-none opacity-80" />
       <div className="absolute bottom-6 left-8 w-[380px] h-[280px] bg-gradient-to-tr from-[#fff2e7] via-[#fff9f4] to-transparent rounded-full blur-3xl -z-10 pointer-events-none opacity-70" />

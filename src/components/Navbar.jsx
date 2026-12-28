@@ -115,7 +115,7 @@ export default function Navbar() {
             href="/"
             className="flex items-center flex-shrink-0 group py-0.5 cursor-pointer"
           >
-            <div className="relative h-8 sm:h-9.5 lg:h-10 w-32 sm:w-40 lg:w-44 transition-transform duration-200 group-hover:scale-[1.02]">
+            <div className="relative h-8 sm:h-9.5 lg:h-9 xl:h-10 w-32 sm:w-40 lg:w-36 xl:w-44 transition-transform duration-200 group-hover:scale-[1.02]">
               <Image
                 src="/brandmingologo.png"
                 alt="Brandmingo - Top Digital Marketing Agency Nearby"
@@ -128,7 +128,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links (All 6 Sections with Dynamic Scrollspy Active Dot) */}
-          <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7">
+          <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-7">
             {navLinks.map((item) => {
               const isActive = item.route
                 ? (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href))
@@ -137,7 +137,7 @@ export default function Navbar() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`relative font-semibold text-[13.5px] xl:text-[14.5px] tracking-normal py-1 whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                  className={`relative font-semibold text-[12.5px] xl:text-[14.5px] tracking-normal py-1 whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                     isActive
                       ? "text-[#fc7511] after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-[2.5px] after:bg-[#fc7511] after:rounded-full"
                       : "text-slate-700 hover:text-[#fc7511] font-medium"
@@ -150,7 +150,7 @@ export default function Navbar() {
                   key={item.id}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative font-semibold text-[13.5px] xl:text-[14.5px] tracking-normal py-1 whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                  className={`relative font-semibold text-[12.5px] xl:text-[14.5px] tracking-normal py-1 whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                     isActive
                       ? "text-[#fc7511] after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-[2.5px] after:bg-[#fc7511] after:rounded-full"
                       : "text-slate-700 hover:text-[#fc7511] font-medium"
@@ -163,12 +163,12 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Right Action: Get Free Consultation (Redirects to WhatsApp) */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden lg:flex items-center shrink-0">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary px-5 xl:px-6 py-2.5 xl:py-3 text-[13.5px] xl:text-[14px] font-semibold flex items-center gap-2 group whitespace-nowrap shadow-[0_6px_20px_rgba(252,117,17,0.35)] hover:shadow-[0_8px_25px_rgba(252,117,17,0.48)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+              className="btn-primary px-4 xl:px-6 py-2.5 xl:py-3 text-[12.5px] xl:text-[14px] font-semibold flex items-center gap-1.5 xl:gap-2 group whitespace-nowrap shadow-[0_6px_20px_rgba(252,117,17,0.35)] hover:shadow-[0_8px_25px_rgba(252,117,17,0.48)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
             >
               <FaWhatsapp className="size-4 text-white" />
               <span>Get Free Consultation</span>

@@ -6,19 +6,29 @@ import FloatingContact from "@/components/common/FloatingContact";
 import Container from "@/components/common/Container";
 import { ArrowRight, BookOpen, ChevronRight, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/data/seoContent";
-import { SITE_URL } from "@/data/seoData";
+import { SITE_URL, OG_IMAGE_URL } from "@/data/seoData";
 
 export const metadata = {
-  title: "Digital Marketing Blog & Noida SEO Guides | Brandmingo",
+  title: "Digital Marketing Blog | Noida SEO, Google Maps & Pan-India Guides",
   description:
-    "Practical SEO, Local SEO, Google Maps, Google Ads & digital marketing pricing guides tailored for businesses in Noida & Delhi NCR.",
+    "Practical SEO, Local SEO, Google Maps, Google Search Console indexing, Google Ads & Pan-India digital marketing guides tailored for Indian businesses.",
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
-    title: "Digital Marketing Blog & Noida SEO Guides | Brandmingo",
+    title: "Digital Marketing Blog & SEO Guides | Brandmingo",
     description:
-      "Actionable SEO, Google Ads & Local Lead Generation guides for Noida businesses.",
+      "Actionable SEO, Google Ads, Search Console indexing & Local Lead Generation guides for Noida & Pan-India businesses.",
     url: `${SITE_URL}/blog`,
+    siteName: "Digital Marketing Nearby",
+    locale: "en_IN",
     type: "website",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: "Brandmingo SEO Blog & Guides" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Marketing Blog & SEO Guides | Brandmingo",
+    description:
+      "Practical SEO, Google Maps, Google Ads & Pan-India growth guides.",
+    images: [OG_IMAGE_URL],
   },
 };
 

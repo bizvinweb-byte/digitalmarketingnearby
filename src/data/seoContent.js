@@ -239,6 +239,150 @@ export const BLOG_POSTS = [
       },
     ],
   },
+  {
+    slug: "pan-india-digital-marketing-guide",
+    category: "Pan-India Strategy",
+    readTime: "7 min read",
+    publishedAt: "2026-12-28",
+    title: "Pan-India Digital Marketing Strategy: How to Rank & Get Leads Across Cities",
+    metaTitle: "Pan-India Digital Marketing Guide (2026) | Rank in Multiple Indian Cities",
+    metaDescription:
+      "Learn how to scale SEO, Google Ads & lead generation across Noida, Delhi NCR, Mumbai, Bangalore, Pune, Hyderabad & all of India without duplicate-content issues.",
+    excerpt:
+      "A practical blueprint for ranking cleanly across major Indian metros and Tier-2 hubs without falling into Google's doorway-page trap.",
+    keywords: [
+      "pan india digital marketing strategy",
+      "multi city seo india",
+      "digital marketing agency india",
+      "how to rank in multiple cities google",
+    ],
+    sections: [
+      {
+        heading: "Why Copy-Pasted City Pages Fail to Index",
+        paragraphs: [
+          "Many Indian businesses try to capture traffic by spinning up dozens of identical pages using query strings (like `?city=mumbai`) or only swapping the city name inside the same paragraph. Google quickly flags those URLs as duplicate or thin doorway pages — leaving dozens of pages stuck as 'Not indexed' in Search Console.",
+        ],
+      },
+      {
+        heading: "How to Build City Pages Google Actually Indexes & Ranks",
+        bullets: [
+          "Use clean, static, canonical URLs like /locations/mumbai and /locations/bangalore (never ?city= parameters).",
+          "Write genuinely unique local market insights, landmarks, pincodes, industries, and FAQs for every hub.",
+          "Include 301 permanent redirects from any legacy query-string or duplicate URLs to their canonical target.",
+          "Cross-link cities logically by region (Noida sectors, Delhi NCR, Pan-India metros) from your homepage and hubs.",
+        ],
+      },
+      {
+        heading: "Pairing Pan-India SEO With Geo-Segmented Paid Ads",
+        paragraphs: [
+          "While city SEO pages compound over 3–6 months, running separate Google Ads campaigns for Delhi NCR, Mumbai, Bengaluru, and Tier-2 growth markets lets you control bids, copy, and CPL per city immediately.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can one Noida-based agency rank our business across all of India?",
+        answer:
+          "Yes. With clean technical SEO, unique city/service landing pages, national authority links, and geo-segmented Google Ads, brands regularly scale nationwide from a single HQ team.",
+      },
+    ],
+  },
+  {
+    slug: "local-seo-vs-national-seo-india",
+    category: "SEO Strategy",
+    readTime: "6 min read",
+    publishedAt: "2026-12-28",
+    title: "Local SEO vs National SEO in India: Which Strategy Fits Your Business?",
+    metaTitle: "Local SEO vs National SEO in India | What Should You Invest In?",
+    metaDescription:
+      "Compare Local SEO ('near me' & Google Maps) vs National pan-India SEO for Indian businesses, clinics, IT firms, realtors & D2C brands.",
+    excerpt:
+      "Should you focus on Noida 'near me' searches first or go pan-India immediately? Learn how to prioritize budget for the fastest ROI.",
+    keywords: [
+      "local seo vs national seo india",
+      "near me seo strategy",
+      "national seo agency india",
+    ],
+    sections: [
+      {
+        heading: "When Local SEO Wins Fastest",
+        paragraphs: [
+          "If customers visit your office, clinic, showroom, or institute — or prefer a nearby vendor in Noida Sector 62, Sector 18, Indirapuram, or Gurgaon — Local SEO & Google Business Profile optimization typically deliver the fastest, lowest-cost calls.",
+        ],
+      },
+      {
+        heading: "When National / Pan-India SEO Drives Bigger Scale",
+        paragraphs: [
+          "SaaS startups, D2C ecommerce stores, manufacturers, exporters, and full-service agencies benefit massively from national commercial keywords plus high-value metro hubs like Mumbai, Bengaluru, Pune, and Hyderabad.",
+        ],
+      },
+      {
+        heading: "The Hybrid Roadmap",
+        bullets: [
+          "Phase 1: Win your home market ('near me' + core city sectors + Google Maps Top 3).",
+          "Phase 2: Launch dedicated NCR and metro hub pages with unique insights & schema.",
+          "Phase 3: Publish helpful comparison, pricing & buyer guides to earn national authority.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I run Local SEO and National SEO on the same website?",
+        answer:
+          "Yes. Separate your core service pages (national commercial intent) from your location hub pages (local intent) and link them cleanly without cannibalizing titles or H1s.",
+      },
+    ],
+  },
+  {
+    slug: "google-search-console-indexing-issues-fix",
+    category: "Technical SEO",
+    readTime: "8 min read",
+    publishedAt: "2026-12-28",
+    title: "How to Fix Google Search Console 'Not Indexed' Pages (Complete Guide)",
+    metaTitle: "Fix Google Search Console Not Indexed Issues | Technical SEO Guide",
+    metaDescription:
+      "Stuck with dozens of 'Not indexed' pages in Google Search Console? Learn exact fixes for Duplicate Canonical, Discovered Not Indexed, Crawled Not Indexed & sitemap errors.",
+    excerpt:
+      "A step-by-step troubleshooting playbook to move stuck pages from 'Not indexed' to clean 'Indexed' status in Google Search Console.",
+    keywords: [
+      "google search console not indexed fix",
+      "discovered currently not indexed fix",
+      "crawled currently not indexed fix",
+      "alternate page with proper canonical tag",
+    ],
+    sections: [
+      {
+        heading: "Why Search Console Shows Dozens of 'Not Indexed' Pages",
+        paragraphs: [
+          "Seeing '57 Not indexed' vs '1 Indexed' is frustrating — and almost always traces back to a handful of technical issues: hash/query URLs in the sitemap, duplicate templates serving identical HTML, missing internal links, or competing canonical tags.",
+        ],
+      },
+      {
+        heading: "Exact Fixes for the Top 4 Indexing Reasons",
+        bullets: [
+          "Remove all #fragment and ?query= duplicate URLs from sitemap.xml and 301-redirect legacy URLs to clean canonical routes.",
+          "Ensure every indexable page returns HTTP 200, has a unique title/meta/H1, and points its canonical tag to itself.",
+          "Eliminate orphan pages by linking key hubs and detail pages from the homepage, nav, footer, and related sections.",
+          "Replace thin copy-pasted city pages with rich, genuinely unique content and clean structured data (without duplicate LocalBusiness conflicts).",
+        ],
+      },
+      {
+        heading: "What to Do After Deploying Fixes",
+        bullets: [
+          "Resubmit your clean sitemap.xml inside Google Search Console.",
+          "Use URL Inspection -> Request Indexing on your homepage and top 10–15 priority hubs first.",
+          "Monitor the Pages report and Crawl Stats weekly — Google usually re-evaluates fixed sites over 1–4 weeks.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How long does it take Google to index pages after fixing sitemap & canonicals?",
+        answer:
+          "Priority pages often re-crawl within a few days after resubmitting the sitemap and requesting inspection, while full site indexing updates typically reflect over 2–4 weeks.",
+      },
+    ],
+  },
 ];
 
 export const INDUSTRY_PAGES = [
@@ -389,6 +533,66 @@ export const INDUSTRY_PAGES = [
         question: "Do you work with both new D2C brands and established stores?",
         answer:
           "Yes, we help launch-stage brands find winning acquisition channels and help established stores scale profitably.",
+      },
+    ],
+  },
+  {
+    slug: "startups",
+    name: "Startups",
+    badge: "STARTUP GROWTH • INDIA",
+    metaTitle: "Digital Marketing Agency for Startups in Noida & India | GTM & Growth",
+    metaDescription:
+      "Accelerate traction for early-stage & funded startups in Noida, Gurgaon, Bangalore & Mumbai with SEO, Google Ads, fast Next.js landing pages & lead funnels.",
+    h1: "Startup Digital Marketing",
+    h1Highlight: "Agency for Fast Traction",
+    heroDesc:
+      "Startups need speed, clean tracking, and measurable ROI — not bloated retainers. Brandmingo builds SEO-first launch websites, high-intent paid funnels, and conversion systems built to scale.",
+    challenges: [
+      "Limited runway requiring every marketing rupee to prove measurable ROI",
+      "Slow or non-indexable SPA launch sites invisible on Google Search",
+      "No clear attribution between ad spend, leads, and closed revenue",
+    ],
+    solutions: [
+      "Fast Next.js SSR/SSG launch websites built for SEO & high conversion",
+      "Sprint-based Google Ads & Meta tests to validate high-intent keywords fast",
+      "Clean GA4, Search Console & WhatsApp/CRM conversion tracking from day one",
+      "Compounding organic content hubs covering commercial buyer queries",
+    ],
+    faqs: [
+      {
+        question: "Do you offer startup-friendly growth retainers?",
+        answer:
+          "Yes — we structure focused, milestone-driven SEO, paid ads, and web development sprints tailored for early-stage and scaling startups across India.",
+      },
+    ],
+  },
+  {
+    slug: "local-businesses",
+    name: "Local Businesses",
+    badge: "LOCAL BUSINESS SEO • NEAR ME",
+    metaTitle: "Digital Marketing Agency for Local Businesses | 'Near Me' SEO & Calls",
+    metaDescription:
+      "Get more daily phone calls, Google Maps directions & walk-ins for salons, gyms, showrooms, interior studios & local service businesses in Noida & across India.",
+    h1: "Local Business Marketing",
+    h1Highlight: "More Calls, Walk-Ins & Enquiries",
+    heroDesc:
+      "Whether you run a showroom, clinic, salon, interior studio, gym, or home service business, we put your brand at the top of Google Search & Maps when nearby customers search 'near me'.",
+    challenges: [
+      "Competitors outranking you in Google's Top 3 Local Map Pack",
+      "Inconsistent business details and too few authentic Google reviews",
+      "Relying only on referrals instead of predictable online enquiries",
+    ],
+    solutions: [
+      "Complete Google Business Profile optimization & weekly post updates",
+      "Ethical review-growth flows to build trust and lift call conversions",
+      "Hyper-local sector landing pages & Call-Only Google Ads",
+      "Mobile-first websites with one-tap Call & WhatsApp buttons",
+    ],
+    faqs: [
+      {
+        question: "How fast can a local business start getting calls from Google?",
+        answer:
+          "Call-Only Google Ads and local radius Meta Ads can generate enquiries in days, while Google Maps SEO compounds free organic calls over 4–12 weeks.",
       },
     ],
   },

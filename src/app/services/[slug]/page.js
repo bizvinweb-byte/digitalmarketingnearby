@@ -21,6 +21,7 @@ import {
   SITE_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
+  OG_IMAGE_URL,
   getServiceBySlug,
   getWhatsappUrl,
 } from "@/data/seoData";
@@ -47,11 +48,13 @@ export async function generateMetadata({ params }) {
       siteName: "Digital Marketing Nearby",
       locale: "en_IN",
       type: "website",
+      images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: srv.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: srv.metaTitle,
       description: srv.metaDescription,
+      images: [OG_IMAGE_URL],
     },
   };
 }
@@ -88,24 +91,14 @@ export default async function ServiceDetailPage({ params }) {
         description: srv.metaDescription,
         url,
         provider: {
-          "@type": "LocalBusiness",
-          name: "Brandmingo Media Private Limited",
-          telephone: PHONE_TEL,
-          url: SITE_URL,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "8th Floor, ITHUM Tower, B-806, Block A, Industrial Area",
-            addressLocality: "Sector 62, Noida",
-            addressRegion: "Uttar Pradesh",
-            postalCode: "201309",
-            addressCountry: "IN",
-          },
+          "@id": `${SITE_URL}/#localbusiness`,
         },
         areaServed: [
           { "@type": "City", name: "Noida" },
           { "@type": "City", name: "Greater Noida" },
           { "@type": "City", name: "Noida Extension" },
           { "@type": "AdministrativeArea", name: "Delhi NCR" },
+          { "@type": "Country", name: "India" },
         ],
       },
       {
@@ -273,10 +266,10 @@ export default async function ServiceDetailPage({ params }) {
           <Container>
             <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200">
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">
-                {srv.shortTitle} Across Noida Sectors
+                {srv.shortTitle} Across Noida, Delhi NCR &amp; Pan-India
               </h2>
               <div className="flex flex-wrap gap-2">
-                {LOCATION_PAGES.slice(0, 12).map((loc) => (
+                {LOCATION_PAGES.slice(0, 18).map((loc) => (
                   <Link
                     key={loc.slug}
                     href={`/locations/${loc.slug}`}

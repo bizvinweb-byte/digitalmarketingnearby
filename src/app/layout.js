@@ -51,19 +51,28 @@ export const metadata = {
     address: true,
   },
   openGraph: {
-    title: "Best Digital Marketing Agency in Noida | Brandmingo",
+    title: "Best Digital Marketing Agency in Noida & India | Brandmingo",
     description:
-      "Looking for top digital marketing nearby? Brandmingo helps Noida & India businesses dominate Google Search, generate quality leads, and scale revenue.",
+      "Looking for top digital marketing nearby? Brandmingo (Sector 62, Noida HQ) helps Noida, Delhi NCR & Pan-India businesses dominate Google Search, generate quality leads, and scale revenue.",
     url: "https://digitalmarketingnearby.com",
     siteName: "Digital Marketing Nearby",
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "https://digitalmarketingnearby.com/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Brandmingo - Best Digital Marketing Agency in Noida & Pan-India",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Digital Marketing Agency in Noida | Brandmingo",
+    title: "Best Digital Marketing Agency in Noida & India | Brandmingo",
     description:
-      "Award-winning SEO, Google Ads, and local business growth solutions from Brandmingo Media, Noida Headquarters.",
+      "5.0-star Google-rated SEO, Local SEO, Google Ads & web development agency from Brandmingo Media, Noida Headquarters.",
+    images: ["https://digitalmarketingnearby.com/opengraph-image"],
   },
   robots: {
     index: true,
@@ -126,6 +135,16 @@ export default function RootLayout({ children }) {
         "@id": "https://digitalmarketingnearby.com/#localbusiness",
         "name": "Brandmingo - Digital Marketing Agency in Noida",
         "url": "https://digitalmarketingnearby.com",
+        "parentOrganization": {
+          "@id": "https://brandmingo.com/#organization",
+        },
+        "sameAs": [
+          "https://brandmingo.com",
+          "https://www.linkedin.com/company/brandmingo",
+          "https://www.instagram.com/brandmingo",
+          "https://www.facebook.com/brandmingo",
+          "https://x.com/brandmingo",
+        ],
         "logo": "https://digitalmarketingnearby.com/brandmingologo.png",
         "image": "https://digitalmarketingnearby.com/brandmingologo.png",
         "telephone": "+919990613140",
@@ -176,6 +195,20 @@ export default function RootLayout({ children }) {
           { "@type": "City", "name": "Indirapuram" },
           { "@type": "City", "name": "Ghaziabad" },
           { "@type": "AdministrativeArea", "name": "Delhi NCR" },
+          { "@type": "City", "name": "Delhi" },
+          { "@type": "City", "name": "Gurgaon" },
+          { "@type": "City", "name": "Faridabad" },
+          { "@type": "City", "name": "Mumbai" },
+          { "@type": "City", "name": "Bangalore" },
+          { "@type": "City", "name": "Pune" },
+          { "@type": "City", "name": "Hyderabad" },
+          { "@type": "City", "name": "Ahmedabad" },
+          { "@type": "City", "name": "Kolkata" },
+          { "@type": "City", "name": "Chennai" },
+          { "@type": "City", "name": "Lucknow" },
+          { "@type": "City", "name": "Jaipur" },
+          { "@type": "City", "name": "Chandigarh" },
+          { "@type": "Country", "name": "India" },
         ],
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -227,7 +260,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={`${poppins.variable} ${caveat.variable} scroll-smooth`}>
+    <html lang="en-IN" className={`${poppins.variable} ${caveat.variable} scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"

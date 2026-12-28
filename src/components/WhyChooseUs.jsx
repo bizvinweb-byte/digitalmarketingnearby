@@ -117,8 +117,8 @@ export default function WhyChooseUs() {
               ))}
             </div>
 
-            {/* CTA Buttons Row - Both in 1 Single Row with Full Pill Styling & Borders */}
-            <div className="flex flex-row items-center gap-2.5 sm:gap-3 w-full sm:w-auto mb-6 flex-wrap sm:flex-nowrap">
+            {/* CTA Buttons Row - Wrap gracefully at lg (1024px) to avoid column overlap */}
+            <div className="flex flex-row items-center gap-2.5 sm:gap-3 w-full sm:w-auto mb-6 flex-wrap xl:flex-nowrap">
               {/* Primary Consultation Button (Opens Popup) */}
               <button
                 type="button"
@@ -185,8 +185,6 @@ export default function WhyChooseUs() {
                 alt="Why Choose Brandmingo Digital Marketing Agency Noida"
                 width={1099}
                 height={1108}
-                unoptimized
-                priority
                 sizes="(max-width: 640px) 390px, (max-width: 1024px) 440px, 520px"
                 className="w-full h-auto object-contain drop-shadow-xl"
               />

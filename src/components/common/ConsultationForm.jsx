@@ -126,11 +126,15 @@ export default function ConsultationForm({
     setIsSubmitting(true);
 
     try {
-      // 1. Send to server API endpoint
+      // 1. Send to server API endpoint with real page URL for lead attribution
+      const currentPageUrl =
+        typeof window !== "undefined"
+          ? window.location.href
+          : "https://digitalmarketingnearby.com";
       const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, source }),
+        body: JSON.stringify({ ...formData, source, pageUrl: currentPageUrl }),
       });
 
       const result = await response.json();

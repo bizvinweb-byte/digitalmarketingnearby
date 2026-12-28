@@ -15,11 +15,35 @@ import FloatingContact from "@/components/common/FloatingContact";
 
 export const metadata = {
   title:
-    "Digital Marketing Agency in Noida | Top SEO, Google Ads & Web Agency Nearby - Brandmingo",
+    "Digital Marketing Agency in Noida, Delhi NCR & India | Top SEO & Ads Nearby - Brandmingo",
   description:
-    "Looking for a digital marketing agency in Noida or near me? Brandmingo (Sector 62 HQ) delivers SEO, Local SEO, Google Ads, Social Media & fast websites to generate real leads across all Noida sectors.",
+    "Looking for a digital marketing agency near me or in Noida Sector 62? Brandmingo (5.0★ Google rated) delivers SEO, Local SEO, Google Ads, Social Media & fast websites across Noida, Delhi NCR & Pan-India.",
   alternates: {
     canonical: "https://digitalmarketingnearby.com",
+  },
+  openGraph: {
+    title: "Digital Marketing Agency in Noida & Pan-India | Brandmingo",
+    description:
+      "Rank #1 on Google & get daily leads. Official lead portal of Brandmingo Media Pvt. Ltd. (brandmingo.com) — Noida Sector 62 HQ serving all of India.",
+    url: "https://digitalmarketingnearby.com",
+    siteName: "Digital Marketing Nearby",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "https://digitalmarketingnearby.com/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Brandmingo - Digital Marketing Agency in Noida & Pan-India",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Marketing Agency in Noida & Pan-India | Brandmingo",
+    description:
+      "5.0-star Google-rated SEO, Google Ads, Local SEO & Website Development agency in Noida Sector 62.",
+    images: ["https://digitalmarketingnearby.com/opengraph-image"],
   },
 };
 

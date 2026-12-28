@@ -14,15 +14,19 @@ import {
   CheckCircle2,
   PhoneCall,
   Building2,
+  TrendingUp,
+  ExternalLink,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   LOCATION_PAGES,
   SERVICE_PAGES,
   SITE_URL,
+  OFFICIAL_WEBSITE_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
   ADDRESS_FULL,
+  OG_IMAGE_URL,
   getLocationBySlug,
   getWhatsappUrl,
 } from "@/data/seoData";
@@ -37,16 +41,20 @@ export async function generateMetadata({ params }) {
   if (!loc) return {};
 
   const url = `${SITE_URL}/locations/${loc.slug}`;
+  const isNoida = loc.region === "noida";
+  const geoRegion = loc.geo?.region || "IN-UP";
+  const geoLat = loc.geo?.lat ?? 28.627981;
+  const geoLng = loc.geo?.lng ?? 77.373406;
+
   return {
     title: loc.metaTitle,
     description: loc.metaDescription,
-    keywords: [
+    keywords: loc.keywords || [
       `digital marketing agency in ${loc.name.toLowerCase()}`,
       `seo company in ${loc.name.toLowerCase()}`,
-      `digital marketing near me ${loc.name.toLowerCase()}`,
       `google ads agency ${loc.name.toLowerCase()}`,
-      "digital marketing agency in noida",
-      "digital marketing agency near me",
+      `digital marketing near me ${loc.name.toLowerCase()}`,
+      isNoida ? "digital marketing agency in noida" : "digital marketing agency in india",
     ],
     alternates: { canonical: url },
     openGraph: {
@@ -56,11 +64,26 @@ export async function generateMetadata({ params }) {
       siteName: "Digital Marketing Nearby",
       locale: "en_IN",
       type: "website",
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          width: 1200,
+          height: 630,
+          alt: `${loc.h1} - Brandmingo`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: loc.metaTitle,
       description: loc.metaDescription,
+      images: [OG_IMAGE_URL],
+    },
+    other: {
+      "geo.region": geoRegion,
+      "geo.placename": `${loc.name}, ${loc.state || "India"}`,
+      "geo.position": `${geoLat};${geoLng}`,
+      ICBM: `${geoLat}, ${geoLng}`,
     },
   };
 }
@@ -71,14 +94,27 @@ export default async function LocationDetailPage({ params }) {
   if (!loc) notFound();
 
   const url = `${SITE_URL}/locations/${loc.slug}`;
+  const isPanIndia = loc.region === "pan-india";
+  const isNcr = loc.region === "ncr";
+  const isState = loc.region === "state";
   const whatsappUrl = getWhatsappUrl(
     `Hi Brandmingo, I am looking for Digital Marketing & SEO services in ${loc.name}. Please share a free strategy.`
   );
 
-  const nearbyLocations = loc.nearbySlugs
+  const nearbyLocations = (loc.nearbySlugs || [])
     .map((s) => getLocationBySlug(s))
     .filter(Boolean);
 
+  const highlights = loc.serviceFocus || [
+    `Hyper-local SEO & Google Maps ranking for ${loc.name}`,
+    "High-intent Google Ads & Call-Only lead campaigns",
+    "Fast Next.js & WordPress websites built for Core Web Vitals",
+    "Transparent Google Search Console & lead reporting",
+    "Dedicated Noida Sector 62 team for quick calls & strategy",
+    "Conversion-first WhatsApp & form funnels",
+  ];
+
+  // Clean @id-linked Service schema (avoids duplicate conflicting LocalBusiness schemas!)
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,31 +132,24 @@ export default async function LocationDetailPage({ params }) {
         ],
       },
       {
-        "@type": "LocalBusiness",
-        "@id": `${url}#localbusiness`,
-        name: `Brandmingo - Digital Marketing Agency in ${loc.name}`,
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: `Digital Marketing & SEO Services in ${loc.name}`,
+        description: loc.metaDescription,
         url,
-        image: `${SITE_URL}/brandmingologo.png`,
-        telephone: PHONE_TEL,
-        email: "hello@brandmingo.com",
-        priceRange: "₹₹",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "8th Floor, ITHUM Tower, B-806, Block A, Industrial Area",
-          addressLocality: "Sector 62, Noida",
-          addressRegion: "Uttar Pradesh",
-          postalCode: "201309",
-          addressCountry: "IN",
+        serviceType: "Digital Marketing, SEO, Google Ads & Web Development",
+        provider: {
+          "@id": `${SITE_URL}/#localbusiness`,
         },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 28.627981,
-          longitude: 77.373406,
-        },
-        areaServed: {
-          "@type": "Place",
-          name: `${loc.name}, Noida, Uttar Pradesh`,
-        },
+        areaServed:
+          loc.slug === "india"
+            ? { "@type": "Country", name: "India" }
+            : isState
+            ? { "@type": "AdministrativeArea", name: `${loc.name}, India` }
+            : {
+                "@type": isPanIndia || isNcr ? "City" : "Place",
+                name: loc.state ? `${loc.name}, ${loc.state}` : loc.name,
+              },
       },
       {
         "@type": "FAQPage",
@@ -209,7 +238,7 @@ export default async function LocationDetailPage({ params }) {
                   <div className="flex items-start gap-2">
                     <Building2 className="size-4 text-[#fc7511] shrink-0 mt-0.5" />
                     <span>
-                      <strong className="text-slate-900">Key Landmarks:</strong>{" "}
+                      <strong className="text-slate-900">Key Areas &amp; Landmarks:</strong>{" "}
                       {loc.landmarks}
                     </span>
                   </div>
@@ -217,7 +246,16 @@ export default async function LocationDetailPage({ params }) {
                     <MapPin className="size-4 text-[#fc7511] shrink-0 mt-0.5" />
                     <span>
                       <strong className="text-slate-900">Noida HQ:</strong>{" "}
-                      {ADDRESS_FULL}
+                      {ADDRESS_FULL}{" "}
+                      <a
+                        href={OFFICIAL_WEBSITE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 text-[#fc7511] font-semibold hover:underline ml-1"
+                      >
+                        brandmingo.com
+                        <ExternalLink className="size-3" />
+                      </a>
                     </span>
                   </div>
                 </div>
@@ -234,32 +272,43 @@ export default async function LocationDetailPage({ params }) {
           </Container>
         </section>
 
-        {/* Local Context + Why Brandmingo */}
+        {/* Local Context + Market Insight */}
         <section className="py-12 sm:py-14">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7">
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
-                  Why Businesses in{" "}
-                  <span className="text-[#fc7511]">{loc.name}</span> Choose
-                  Brandmingo
-                </h2>
-                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-6">
-                  {loc.localIntro}
-                </p>
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+                    Why Businesses in{" "}
+                    <span className="text-[#fc7511]">{loc.name}</span> Choose
+                    Brandmingo
+                  </h2>
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    {loc.localIntro}
+                  </p>
+                </div>
+
+                {loc.marketInsight && (
+                  <div className="p-5 rounded-2xl bg-[#fffaf5] border border-orange-200 flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#fc7511] text-white flex items-center justify-center shrink-0">
+                      <TrendingUp className="size-4.5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900 mb-1">
+                        {loc.name} Market Insight
+                      </h3>
+                      <p className="text-xs sm:text-[13.5px] text-slate-700 leading-relaxed">
+                        {loc.marketInsight}
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    `Hyper-local SEO & Google Maps ranking for ${loc.name}`,
-                    "High-intent Google Ads & Call-Only lead campaigns",
-                    "Fast Next.js & WordPress websites built for Core Web Vitals",
-                    "Transparent Google Search Console & lead reporting",
-                    "Dedicated Noida team for quick calls & meetings",
-                    "Conversion-first WhatsApp & form funnels",
-                  ].map((item, i) => (
+                  {highlights.map((item, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2.5 p-3 rounded-xl bg-[#fffaf5] border border-orange-100 text-xs sm:text-[13px] text-slate-800 font-medium"
+                      className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-orange-100 shadow-2xs text-xs sm:text-[13px] text-slate-800 font-medium"
                     >
                       <CheckCircle2 className="size-4 text-[#fc7511] shrink-0 mt-0.5" />
                       <span>{item}</span>
@@ -285,18 +334,28 @@ export default async function LocationDetailPage({ params }) {
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed mb-4">
                     Whether you want to rank for &ldquo;digital marketing agency
-                    near me&rdquo; or generate qualified leads for your specific
-                    industry in {loc.name}, our strategies focus on real ROI.
+                    near me&rdquo; or generate qualified leads across {loc.name},
+                    our 5.0-star Google-rated team focuses strictly on measurable
+                    calls, leads &amp; revenue.
                   </p>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#fc7511] hover:underline"
-                  >
-                    <span>Discuss your {loc.name} growth plan</span>
-                    <ArrowRight className="size-3.5" />
-                  </a>
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-[#fc7511] hover:underline"
+                    >
+                      <span>Discuss your {loc.name} growth plan</span>
+                      <ArrowRight className="size-3.5" />
+                    </a>
+                    <Link
+                      href={`/lead-generation/${loc.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-white/90 hover:text-[#fc7511] hover:underline"
+                    >
+                      <span>Lead Generation in {loc.slug === "india" ? "India" : loc.name}</span>
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -346,37 +405,41 @@ export default async function LocationDetailPage({ params }) {
           </Container>
         </section>
 
-        {/* Nearby Sectors Internal Links */}
-        {nearbyLocations.length > 0 && (
-          <section className="pb-14">
-            <Container>
-              <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">
-                  Nearby Noida Areas We Also Serve
-                </h2>
-                <div className="flex flex-wrap gap-2.5">
-                  {nearbyLocations.map((near) => (
-                    <Link
-                      key={near.slug}
-                      href={`/locations/${near.slug}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#fffaf5] border border-orange-200 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-[#fc7511] hover:text-white hover:border-[#fc7511] transition-colors"
-                    >
-                      <MapPin className="size-3.5" />
-                      <span>{near.name}</span>
-                    </Link>
-                  ))}
+        {/* Nearby & Related Locations Internal Links */}
+        <section className="pb-14">
+          <Container>
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200">
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">
+                {isState
+                  ? "Neighboring States & Major Hubs We Serve"
+                  : isPanIndia
+                  ? "Other Major Indian Cities We Serve"
+                  : isNcr
+                  ? "Nearby NCR & Pan-India Hubs"
+                  : "Nearby Noida Areas & Cities We Serve"}
+              </h2>
+              <div className="flex flex-wrap gap-2.5">
+                {nearbyLocations.map((near) => (
                   <Link
-                    href="/locations"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-[#fc7511] transition-colors"
+                    key={near.slug}
+                    href={`/locations/${near.slug}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#fffaf5] border border-orange-200 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-[#fc7511] hover:text-white hover:border-[#fc7511] transition-colors"
                   >
-                    <span>All Noida Locations</span>
-                    <ArrowRight className="size-3.5" />
+                    <MapPin className="size-3.5" />
+                    <span>{near.name}</span>
                   </Link>
-                </div>
+                ))}
+                <Link
+                  href="/locations"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-[#fc7511] transition-colors"
+                >
+                  <span>All Noida &amp; India Locations</span>
+                  <ArrowRight className="size-3.5" />
+                </Link>
               </div>
-            </Container>
-          </section>
-        )}
+            </div>
+          </Container>
+        </section>
 
         <Footer />
         <FloatingContact />
